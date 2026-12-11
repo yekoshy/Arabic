@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn Arabic: Letter Dal • تعلّم حرف الدال</title>
+
+  <!-- Google Fonts: Baloo 2 (English/UI), Cairo (Toddler-friendly Arabic), Noto Nastaliq Urdu & Noto Naskh Arabic (Urdu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Cairo:wght@600;700;800&family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-sky: #f0f8ff;
+      --sunny-yellow: #ffcc00;
+      --sunny-yellow-dark: #e6b800;
+      --green: #4CAF50;
+      --green-dark: #388E3C;
+      --red: #FF5252;
+      --red-dark: #D32F2F;
+      --blue: #29B6F6;
+      --blue-dark: #0288D1;
+      --purple: #8E24AA;
+      --text-dark: #263238;
+      --text-muted: #546E7A;
+      --card-bg: #ffffff;
+      --radius-card: 28px;
+      --shadow-soft: 0 12px 30px rgba(38, 50, 56, 0.09);
+      --shadow-btn: 0 6px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-sky);
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(255, 204, 0, 0.18) 0%, transparent 32%),
+        radial-gradient(circle at 90% 10%, rgba(76, 175, 80, 0.14) 0%, transparent 30%),
+        radial-gradient(circle at 85% 85%, rgba(41, 182, 246, 0.14) 0%, transparent 35%);
+      color: var(--text-dark);
+      font-family: 'Baloo 2', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .arabic-text {
+      font-family: 'Cairo', 'Noto Naskh Arabic', sans-serif;
+      direction: rtl;
+    }
+
+    .urdu-text {
+      font-family: 'Noto Nastaliq Urdu', 'Noto Naskh Arabic', serif;
+      direction: rtl;
+      line-height: 2.1;
+    }
+
+    /* Highlight starting Dal (د) in red with yellow underline */
+    .dal-highlight {
+      color: var(--red);
+      text-decoration: underline;
+      text-decoration-color: var(--sunny-yellow);
+      text-decoration-thickness: 5px;
+      text-underline-offset: 0.28em;
+      text-decoration-skip-ink: none;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .app-container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #ffffff 0%, #fffdf2 100%);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+      border: 4px solid var(--sunny-yellow);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1 1 300px;
+    }
+
+    .letter-badge {
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, var(--sunny-yellow), #ffdd4d);
+      color: var(--red);
+      font-family: 'Cairo', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 0 var(--sunny-yellow-dark);
+      flex-shrink: 0;
+      user-select: none;
+      direction: rtl;
+    }
+
+    .header-titles h1 {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.8vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-dark);
+    }
+
+    .header-subtitle {
+      margin: 4px 0 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    /* Bouncy Toddler Buttons */
+    .btn {
+      font-family: 'Baloo 2', 'Cairo', sans-serif;
+      border: none;
+      border-radius: 22px;
+      cursor: pointer;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.15s ease;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(4px) scale(0.96);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.14) !important;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-greet {
+      background: var(--green);
+      color: #ffffff;
+      font-size: 1.25rem;
+      padding: 14px 24px;
+      box-shadow: 0 6px 0 var(--green-dark);
+      min-height: 58px;
+    }
+
+    /* Navigation Tabs */
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      background: #ffffff;
+      color: var(--text-dark);
+      border: 3px solid #dceefc;
+      border-radius: 22px;
+      padding: 14px 10px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #cfe5f7;
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s, border-color 0.2s, color 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 60px;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--sunny-yellow);
+    }
+
+    .tab-btn:active {
+      transform: translateY(3px) scale(0.97);
+    }
+
+    .tab-btn.active {
+      background: var(--sunny-yellow);
+      color: var(--text-dark);
+      border-color: var(--sunny-yellow-dark);
+      box-shadow: 0 5px 0 var(--sunny-yellow-dark);
+      transform: translateY(-2px);
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlideIn 0.28s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Shared Card */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+      padding: 26px;
+      border: 3px solid #e3f2fd;
+    }
+
+    /* Image Frame Container */
+    .img-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: linear-gradient(180deg, #fffdf5 0%, #f5fbff 100%);
+      border-radius: 24px;
+      border: 4px solid #e1f5fe;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .emoji-fallback {
+      font-size: clamp(4.5rem, 11vw, 7.5rem);
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      user-select: none;
+    }
+
+    /* =========================================
+       TAB 1: SLIDES / LEARN
+       ========================================= */
+    .slide-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill-counter {
+      background: #e1f5fe;
+      color: var(--blue-dark);
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 6px 18px;
+      border-radius: 999px;
+    }
+
+    .slide-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .slide-media-wrap {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .slide-media-wrap .img-frame {
+      max-height: 330px;
+      border-color: var(--sunny-yellow);
+      box-shadow: 0 10px 24px rgba(255, 204, 0, 0.22);
+    }
+
+    .tap-hint-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-dark);
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .slide-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .btn-speaker-big {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #ffffff;
+      font-size: 2.4rem;
+      box-shadow: 0 7px 0 var(--red-dark), 0 0 0 0 rgba(255, 82, 82, 0.45);
+      animation: pulseSpeaker 2s infinite;
+    }
+
+    @keyframes pulseSpeaker {
+      0% { box-shadow: 0 7px 0 var(--red-dark), 0 0 0 0 rgba(255, 82, 82, 0.45); }
+      70% { box-shadow: 0 7px 0 var(--red-dark), 0 0 0 18px rgba(255, 82, 82, 0); }
+      100% { box-shadow: 0 7px 0 var(--red-dark), 0 0 0 0 rgba(255, 82, 82, 0); }
+    }
+
+    .slide-arabic-word {
+      font-size: clamp(3rem, 7vw, 4.6rem);
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 4px 0;
+      color: var(--text-dark);
+    }
+
+    .translit-badge {
+      background: #fff8e1;
+      border: 2px solid var(--sunny-yellow);
+      color: #8d6e00;
+      font-size: 1.35rem;
+      font-weight: 800;
+      padding: 4px 20px;
+      border-radius: 999px;
+    }
+
+    .translations-box {
+      width: 100%;
+      background: #f7fbff;
+      border-radius: 22px;
+      padding: 14px 18px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      border: 2px solid #e1f5fe;
+      margin-top: 4px;
+    }
+
+    .trans-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .trans-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .trans-en {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+    }
+
+    .trans-ur {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .slide-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .btn-nav-slide {
+      flex: 1;
+      max-width: 240px;
+      min-height: 64px;
+      font-size: 1.3rem;
+      background: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 6px 0 var(--blue-dark);
+    }
+
+    .btn-nav-slide.next-btn {
+      background: var(--green);
+      box-shadow: 0 6px 0 var(--green-dark);
+    }
+
+    .dots-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 2px dashed #d8ecfc;
+    }
+
+    .dot-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #cbe4fa;
+      background: #ffffff;
+      color: var(--text-dark);
+      font-family: 'Baloo 2', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s, background-color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dot-btn:hover {
+      transform: scale(1.12);
+      border-color: var(--sunny-yellow);
+    }
+
+    .dot-btn.active {
+      background: var(--sunny-yellow);
+      border-color: var(--sunny-yellow-dark);
+      transform: scale(1.15);
+      box-shadow: 0 3px 0 var(--sunny-yellow-dark);
+    }
+
+    /* =========================================
+       TAB 2: TRILINGUAL DICTIONARY
+       ========================================= */
+    .dict-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .dict-header h2 {
+      margin: 0;
+      font-size: 1.55rem;
+      color: var(--text-dark);
+    }
+
+    .dict-subtitle {
+      margin: 2px 0 0;
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 22px;
+      border: 3px solid #e1f5fe;
+    }
+
+    .dict-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      background: #ffffff;
+    }
+
+    .dict-table th {
+      background: #fff8dc;
+      color: var(--text-dark);
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 14px 16px;
+      text-align: left;
+      border-bottom: 3px solid var(--sunny-yellow);
+    }
+
+    .dict-table th.col-urdu,
+    .dict-table td.col-urdu {
+      text-align: right;
+    }
+
+    .dict-table th.col-arabic,
+    .dict-table td.col-arabic {
+      text-align: right;
+    }
+
+    .dict-table td {
+      padding: 12px 16px;
+      border-bottom: 2px solid #f0f7fc;
+      vertical-align: middle;
+    }
+
+    .dict-table tr:nth-child(even) td {
+      background: #fafdff;
+    }
+
+    .dict-table tr.speaking-row td {
+      background: #fffde7 !important;
+    }
+
+    .btn-dict-audio {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 0 var(--blue-dark);
+    }
+
+    .btn-dict-audio.playing {
+      background: var(--red);
+      box-shadow: 0 4px 0 var(--red-dark);
+      animation: popScale 0.6s infinite alternate;
+    }
+
+    .dict-ar-word {
+      font-size: 1.85rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .dict-translit {
+      display: inline-block;
+      margin-top: 2px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: #f1f8fe;
+      padding: 1px 10px;
+      border-radius: 999px;
+      direction: ltr;
+    }
+
+    .dict-en-word {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dict-ur-word {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    /* =========================================
+       EXERCISES SHARED: PROGRESS & COMPLETION
+       ========================================= */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 18px;
+      background: #e3f2fd;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid #cce7fc;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 5%;
+      background: linear-gradient(90deg, var(--sunny-yellow), var(--green));
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .feedback-banner {
+      min-height: 54px;
+      border-radius: 18px;
+      padding: 10px 18px;
+      margin: 14px 0 18px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #f3f9ff;
+      color: var(--text-muted);
+      border: 2px solid #dceefc;
+      transition: all 0.2s ease;
+    }
+
+    .feedback-banner.success {
+      background: #e8f5e9;
+      color: var(--green-dark);
+      border-color: var(--green);
+      animation: popScale 0.35s ease;
+    }
+
+    .feedback-banner.retry {
+      background: #ffebee;
+      color: var(--red-dark);
+      border-color: var(--red);
+      animation: gentleWiggle 0.45s ease;
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(0.95); }
+      55% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes gentleWiggle {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1deg); }
+      40% { transform: translateX(8px) rotate(1deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    /* =========================================
+       TAB 3: LISTEN QUIZ
+       ========================================= */
+    .listen-prompt-area {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .btn-hear-again {
+      background: var(--sunny-yellow);
+      color: var(--text-dark);
+      font-size: 1.35rem;
+      padding: 16px 32px;
+      min-height: 64px;
+      box-shadow: 0 6px 0 var(--sunny-yellow-dark);
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 8px;
+    }
+
+    .quiz-choice-card {
+      background: #ffffff;
+      border: 4px solid #dceefc;
+      border-radius: 26px;
+      padding: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 0 #d0e7fa;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .quiz-choice-card:hover:not(.locked) {
+      transform: translateY(-4px) scale(1.02);
+      border-color: var(--sunny-yellow);
+    }
+
+    .quiz-choice-card:active:not(.locked) {
+      transform: translateY(4px) scale(0.97);
+    }
+
+    .quiz-choice-card .img-frame {
+      aspect-ratio: 1 / 1;
+      border-width: 2px;
+    }
+
+    .quiz-choice-card.correct-pop {
+      border-color: var(--green);
+      background: #e8f5e9;
+      box-shadow: 0 8px 0 var(--green-dark);
+      animation: popScale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .quiz-choice-card.wrong-wiggle {
+      border-color: var(--red);
+      background: #ffebee;
+      box-shadow: 0 8px 0 var(--red-dark);
+      animation: gentleWiggle 0.45s ease;
+    }
+
+    /* =========================================
+       TAB 4: SPEAK QUIZ
+       ========================================= */
+    .speak-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .speak-media .img-frame {
+      max-height: 290px;
+      border-color: var(--sunny-yellow);
+    }
+
+    .speak-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .speak-word-ar {
+      font-size: clamp(2.8rem, 6vw, 4.1rem);
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .speak-hint-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .speak-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    .btn-listen-first {
+      background: var(--blue);
+      color: #ffffff;
+      font-size: 1.15rem;
+      padding: 14px 22px;
+      min-height: 58px;
+      box-shadow: 0 5px 0 var(--blue-dark);
+    }
+
+    .btn-mic {
+      background: var(--green);
+      color: #ffffff;
+      font-size: 1.3rem;
+      padding: 16px 30px;
+      min-height: 66px;
+      box-shadow: 0 6px 0 var(--green-dark);
+    }
+
+    .btn-mic.listening {
+      background: var(--red);
+      box-shadow: 0 6px 0 var(--red-dark);
+      animation: pulseSpeaker 1.3s infinite;
+    }
+
+    .btn-skip {
+      background: #eceff1;
+      color: var(--text-dark);
+      font-size: 1.1rem;
+      padding: 14px 20px;
+      min-height: 58px;
+      box-shadow: 0 5px 0 #cfd8dc;
+    }
+
+    .transcript-box {
+      width: 100%;
+      margin-top: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      min-height: 30px;
+    }
+
+    .sr-warning {
+      background: #fff8e1;
+      border: 2px solid var(--sunny-yellow);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      color: #795548;
+      text-align: center;
+      display: none;
+    }
+
+    /* Celebration / Certificate Screen */
+    .celebration-screen {
+      text-align: center;
+      padding: 34px 20px;
+      background: linear-gradient(135deg, #ffffff 0%, #fffdf0 100%);
+      border: 5px solid var(--sunny-yellow);
+      border-radius: var(--radius-card);
+      animation: popScale 0.5s ease;
+    }
+
+    .celebration-stars {
+      font-size: 4rem;
+      margin-bottom: 10px;
+      letter-spacing: 8px;
+    }
+
+    .celebration-title {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800;
+      color: var(--green-dark);
+      margin: 0 0 8px;
+    }
+
+    .celebration-ar {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--red);
+      margin: 6px 0 12px;
+    }
+
+    .celebration-sub {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    .btn-play-again {
+      background: var(--sunny-yellow);
+      color: var(--text-dark);
+      font-size: 1.4rem;
+      padding: 16px 36px;
+      min-height: 66px;
+      box-shadow: 0 6px 0 var(--sunny-yellow-dark);
+    }
+
+    /* Responsive Tweaks */
+    @media (max-width: 820px) {
+      .tabs-nav {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .slide-layout,
+      .speak-layout {
+        grid-template-columns: 1fr;
+      }
+      .quiz-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app-header {
+        justify-content: center;
+        text-align: center;
+      }
+      .header-left {
+        flex-direction: column;
+      }
+      .btn-greet {
+        width: 100%;
+      }
+      .quiz-grid {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .translations-box {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 18px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="app-container">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="letter-badge" aria-label="Arabic Letter Dal">د</div>
+        <div class="header-titles">
+          <h1>Learn Arabic: Letter Dal • <span class="arabic-text">تعلّم حرف الدال</span></h1>
+          <p class="header-subtitle">English • <span class="urdu-text" style="font-size:1.15rem; line-height:1.4;">اردو</span> • <span class="arabic-text">العربية</span></p>
+        </div>
+      </div>
+      <button id="greet-btn" class="btn btn-greet" type="button" onclick="speakGreeting()">
+        <span>👋</span> <span class="arabic-text">أهلاً!</span>
+      </button>
+    </header>
+
+    <!-- 4 NAVIGATION TABS -->
+    <nav class="tabs-nav" aria-label="Learning Modules">
+      <button class="tab-btn active" data-tab="learn" type="button" onclick="switchTab('learn')">📖 1. Learn</button>
+      <button class="tab-btn" data-tab="dictionary" type="button" onclick="switchTab('dictionary')">📚 2. Dictionary</button>
+      <button class="tab-btn" data-tab="listen" type="button" onclick="switchTab('listen')">👂 3. Listen Quiz</button>
+      <button class="tab-btn" data-tab="speak" type="button" onclick="switchTab('speak')">🎤 4. Speak Quiz</button>
+    </nav>
+
+    <!-- TAB 1: SLIDES / LEARN -->
+    <section id="tab-learn" class="tab-panel active" aria-label="Learn Slides">
+      <div class="card">
+        <div class="slide-top-bar">
+          <span class="pill-counter" id="slide-counter">Word 1 of 20</span>
+          <span class="pill-counter" style="background:#fff8dc; color:#8d6e00;">Tap 🔊 or picture to hear!</span>
+        </div>
+
+        <div class="slide-layout">
+          <div class="slide-media-wrap" onclick="speakCurrentSlide()" title="Tap to hear Arabic word">
+            <div class="img-frame" id="slide-img-frame"></div>
+            <span class="tap-hint-pill">🔊 Tap me!</span>
+          </div>
+
+          <div class="slide-info">
+            <button class="btn btn-speaker-big" type="button" onclick="speakCurrentSlide()" aria-label="Speak Arabic Word">🔊</button>
+            <div class="slide-arabic-word arabic-text" id="slide-ar"></div>
+            <div class="translit-badge" id="slide-translit"></div>
+
+            <div class="translations-box">
+              <div class="trans-item">
+                <span class="trans-label">English</span>
+                <span class="trans-en" id="slide-en"></span>
+              </div>
+              <div class="trans-item">
+                <span class="trans-label">Urdu (اردو)</span>
+                <span class="trans-ur urdu-text" id="slide-ur" dir="rtl"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-controls">
+          <button class="btn btn-nav-slide" id="btn-prev-slide" type="button" onclick="changeSlide(-1)">⬅️ Previous</button>
+          <button class="btn btn-nav-slide next-btn" id="btn-next-slide" type="button" onclick="changeSlide(1)">Next ➡️</button>
+        </div>
+
+        <div class="dots-container" id="slide-dots" aria-label="Word slide navigation"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TRILINGUAL DICTIONARY -->
+    <section id="tab-dictionary" class="tab-panel" aria-label="Trilingual Dictionary">
+      <div class="card">
+        <div class="dict-header">
+          <div>
+            <h2>📚 Trilingual Dal Dictionary</h2>
+            <p class="dict-subtitle">Tap 🔊 to hear Arabic (العربية) → English → Urdu (اردو) in order</p>
+          </div>
+          <span class="pill-counter">20 Words</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="dict-table">
+            <thead>
+              <tr>
+                <th style="width:90px;">Audio</th>
+                <th class="col-arabic">Arabic (العربية)</th>
+                <th>English</th>
+                <th class="col-urdu">Urdu / Pakistani (اردو)</th>
+              </tr>
+            </thead>
+            <tbody id="dict-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EXERCISE 1 - HEAR & CHOOSE IMAGE -->
+    <section id="tab-listen" class="tab-panel" aria-label="Listen Quiz">
+      <div class="card" id="listen-quiz-card">
+        <div class="quiz-top">
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span id="listen-progress-text">Question 1 of 20</span>
+              <span id="listen-score-text">⭐ 0</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="listen-progress-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="listen-active-area">
+          <div class="listen-prompt-area">
+            <button class="btn btn-hear-again" type="button" onclick="replayListenTarget()">🔊 Hear Again</button>
+          </div>
+
+          <div class="feedback-banner" id="listen-feedback">👂 Listen carefully and tap the matching picture!</div>
+
+          <div class="quiz-grid" id="listen-choices-grid">
+            <div class="quiz-choice-card" id="listen-card-0" onclick="handleListenChoice(0)">
+              <div class="img-frame" id="listen-img-frame-0"></div>
+            </div>
+            <div class="quiz-choice-card" id="listen-card-1" onclick="handleListenChoice(1)">
+              <div class="img-frame" id="listen-img-frame-1"></div>
+            </div>
+            <div class="quiz-choice-card" id="listen-card-2" onclick="handleListenChoice(2)">
+              <div class="img-frame" id="listen-img-frame-2"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="listen-complete-area" style="display:none;">
+          <div class="celebration-screen">
+            <div class="celebration-stars">⭐⭐⭐</div>
+            <h2 class="celebration-title">Amazing Listening!</h2>
+            <div class="celebration-ar arabic-text">مُمْتَاز! أَحْسَنْتَ!</div>
+            <p class="celebration-sub">You matched all 20 Arabic Dal words! MashaAllah, great job learning together!</p>
+            <button class="btn btn-play-again" type="button" onclick="startListenQuiz()">🔄 Play Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EXERCISE 2 - SPEAK THE WORD -->
+    <section id="tab-speak" class="tab-panel" aria-label="Speak Quiz">
+      <div class="card">
+        <div class="quiz-top">
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span id="speak-progress-text">Word 1 of 20</span>
+              <span id="speak-score-text">🌟 0</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="speak-progress-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="speak-sr-warning" class="sr-warning">
+          🎤 Speech Recognition is not available in this browser (try Chrome, Edge, or Safari). You can still tap "🔊 Listen First" and practice together, then tap "Skip ⏩"!
+        </div>
+
+        <div id="speak-active-area">
+          <div class="speak-layout">
+            <div class="speak-media">
+              <div class="img-frame" id="speak-img-frame"></div>
+            </div>
+
+            <div class="speak-info">
+              <div class="speak-word-ar arabic-text" id="speak-ar"></div>
+              <div class="translit-badge" id="speak-translit"></div>
+              <div class="speak-hint-row">
+                <span id="speak-en"></span>
+                <span>•</span>
+                <span class="urdu-text" id="speak-ur" dir="rtl"></span>
+              </div>
+
+              <div class="feedback-banner" id="speak-feedback" style="width:100%; margin:8px 0;">
+                🎤 Tap the green microphone and say the word!
+              </div>
+
+              <div class="speak-actions">
+                <button class="btn btn-listen-first" type="button" onclick="speakSpeakTarget()">🔊 Listen First</button>
+                <button class="btn btn-mic" id="btn-mic" type="button" onclick="toggleSpeechRecognition()">🎤 Tap & Speak</button>
+                <button class="btn btn-skip" type="button" onclick="skipSpeakWord()">Skip ⏩</button>
+              </div>
+
+              <div class="transcript-box" id="speak-transcript"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="speak-complete-area" style="display:none;">
+          <div class="celebration-screen">
+            <div class="celebration-stars">🏆🌟🏆</div>
+            <h2 class="celebration-title">Certificate of Achievement!</h2>
+            <div class="celebration-ar arabic-text">شَهَادَةُ تَقْدِير • أَحْسَنْتَ!</div>
+            <p class="celebration-sub">
+              Congratulations! You practiced speaking all 20 Arabic Dal (د) words together!
+              <br />
+              <span class="urdu-text" dir="rtl" style="color:var(--green-dark); font-size:1.35rem;">شاباش! آپ نے تمام ٢٠ الفاظ مکمل کر لیے!</span>
+            </p>
+            <button class="btn btn-play-again" type="button" onclick="startSpeakQuiz()">🔄 Play Again</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* ==========================================================
+       1. VOCABULARY DATASET (20 TODDLER-APPROPRIATE DAL WORDS)
+       ========================================================== */
+    const VOCABULARY = [
+      { ar: "دُبّ", translit: "Dubb", en: "Bear", ur: "ریچھ / بھالو", emoji: "🐻", img: "img/dal1.jpg" },
+      { ar: "دِيك", translit: "Deek", en: "Rooster", ur: "مرغا", emoji: "🐓", img: "img/dal2.jpg" },
+      { ar: "دَجَاجَة", translit: "Dajaja", en: "Hen", ur: "مرغی", emoji: "🐔", img: "img/dal3.jpg" },
+      { ar: "دُلْفِين", translit: "Dulfeen", en: "Dolphin", ur: "ڈولفن", emoji: "🐬", img: "img/dal4.jpg" },
+      { ar: "دِينَاصُور", translit: "Deenasoor", en: "Dinosaur", ur: "ڈائنوسار", emoji: "🦕", img: "img/dal5.jpg" },
+      { ar: "دَعْسُوقَة", translit: "Da'sooqa", en: "Ladybug", ur: "لیڈی بگ", emoji: "🐞", img: "img/dal6.jpg" },
+      { ar: "دُودَة", translit: "Dooda", en: "Caterpillar", ur: "کیڑا", emoji: "🐛", img: "img/dal7.jpg" },
+      { ar: "دُرَّاق", translit: "Durraq", en: "Peach", ur: "آڑو", emoji: "🍑", img: "img/dal8.jpg" },
+      { ar: "دَرَّاجَة", translit: "Darraja", en: "Bicycle", ur: "سائیکل", emoji: "🚲", img: "img/dal9.jpg" },
+      { ar: "دَلْو", translit: "Dalw", en: "Bucket", ur: "بالٹی", emoji: "🪣", img: "img/dal10.jpg" },
+      { ar: "دُمْيَة", translit: "Dumya", en: "Doll", ur: "گڑیا", emoji: "🎎", img: "img/dal11.jpg" },
+      { ar: "دُفّ", translit: "Duff", en: "Tambourine", ur: "دف / ڈفلی", emoji: "🥁", img: "img/dal12.jpg" },
+      { ar: "دَفْتَر", translit: "Daftar", en: "Notebook", ur: "کاپی", emoji: "📓", img: "img/dal13.jpg" },
+      { ar: "دَار", translit: "Dar", en: "House", ur: "گھر", emoji: "🏠", img: "img/dal14.jpg" },
+      { ar: "دُشّ", translit: "Dushsh", en: "Shower", ur: "شاور", emoji: "🚿", img: "img/dal15.jpg" },
+      { ar: "دَرَج", translit: "Daraj", en: "Stairs", ur: "سیڑھیاں", emoji: "🪜", img: "img/dal16.jpg" },
+      { ar: "دُكَّان", translit: "Dukkan", en: "Shop", ur: "دکان", emoji: "🏪", img: "img/dal17.jpg" },
+      { ar: "دَوَاء", translit: "Dawa'", en: "Medicine", ur: "دوا / دوائی", emoji: "💊", img: "img/dal18.jpg" },
+      { ar: "دَائِرَة", translit: "Da'ira", en: "Circle", ur: "دائرہ", emoji: "⭕", img: "img/dal19.jpg" },
+      { ar: "دُعَاء", translit: "Du'a", en: "Prayer", ur: "دعا", emoji: "🤲", img: "img/dal20.jpg" }
+    ];
+
+    /* ==========================================================
+       2. GLOBAL STATE & AUDIO / LOCK MANAGEMENT
+       ========================================================== */
+    let activeTab = "learn";
+    let currentSlideIndex = 0;
+
+    // Audio & Timer Locks
+    let speechSessionId = 0;
+    let activeTimers = [];
+    let activeDictPlayingIndex = null;
+    let voicesCache = [];
+
+    // Listen Quiz State
+    let listenOrder = [];
+    let listenIndex = 0;
+    let listenChoices = [];
+    let listenLocked = false;
+    let listenStars = 0;
+
+    // Speak Quiz State
+    let speakIndex = 0;
+    let speakStars = 0;
+    let speakLocked = false;
+    let recognition = null;
+    let isListening = false;
+
+    function registerTimer(id) {
+      activeTimers.push(id);
+      return id;
+    }
+
+    function clearAllTimers() {
+      while (activeTimers.length) {
+        clearTimeout(activeTimers.pop());
+      }
+    }
+
+    function cancelAllAudioAndLocks() {
+      speechSessionId++;
+      clearAllTimers();
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+      stopSpeechRecognition();
+      resetDictPlayingUI();
+    }
+
+    /* ==========================================================
+       3. HELPERS: DAL HIGHLIGHTING & SAFE IMAGE FALLBACK
+       ========================================================== */
+    function highlightDalHTML(arabicWord) {
+      // Match starting Dal (د) plus any attached diacritics (fatha, kasra, damma, shadda, etc.)
+      return arabicWord.replace(
+        /^(د[\u064B-\u065F\u0670]*)/,
+        '<span class="dal-highlight">$1</span>'
+      );
+    }
+
+    function renderMediaFrame(frameId, item) {
+      const frame = document.getElementById(frameId);
+      if (!frame) return;
+      const safeAlt = item.en.replace(/"/g, "&quot;");
+      const safeEmoji = item.emoji;
+      frame.innerHTML = `<img src="${item.img}" alt="${safeAlt}" onerror="handleImageFallback('${frameId}', '${safeEmoji}', '${safeAlt.replace(/'/g, "\\'")}')">`;
+    }
+
+    // Targets parent frame ID directly so the container itself is never lost
+    window.handleImageFallback = function(frameId, emoji, altText) {
+      const frame = document.getElementById(frameId);
+      if (!frame) return;
+      frame.innerHTML = `<div class="emoji-fallback" role="img" aria-label="${altText}">${emoji}</div>`;
+    };
+
+    /* ==========================================================
+       4. WEB AUDIO EFFECTS & SPEECH SYNTHESIS
+       ========================================================== */
+    let audioCtx = null;
+    function playTone(type) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "success") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14); // G5
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.31);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.linearRampToValueAtTime(210, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        }
+      } catch (e) {}
+    }
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      voicesCache = window.speechSynthesis.getVoices() || [];
+    }
+
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function pickBestVoice(lang) {
+      if (!voicesCache.length) loadVoices();
+      const lower = lang.toLowerCase();
+      const short = lower.split("-")[0];
+      return (
+        voicesCache.find(v => v.lang.toLowerCase() === lower) ||
+        voicesCache.find(v => v.lang.toLowerCase().startsWith(short)) ||
+        null
+      );
+    }
+
+    function speakText(text, lang, rate = 0.85, sessionGuard = speechSessionId) {
+      return new Promise(resolve => {
+        if (sessionGuard !== speechSessionId || !("speechSynthesis" in window)) {
+          resolve();
+          return;
+        }
+
+        let finished = false;
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          resolve();
+        };
+
+        try {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = lang;
+          utter.rate = rate;
+          utter.pitch = 1.05;
+
+          const voice = pickBestVoice(lang);
+          if (voice) utter.voice = voice;
+
+          // Safety timeout in case a platform fails to fire onend
+          const safetyId = registerTimer(setTimeout(done, 4200));
+
+          utter.onend = () => {
+            clearTimeout(safetyId);
+            done();
+          };
+          utter.onerror = () => {
+            clearTimeout(safetyId);
+            done();
+          };
+
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          done();
+        }
+      });
+    }
+
+    function speakGreeting() {
+      cancelAllAudioAndLocks();
+      const guard = speechSessionId;
+      speakText("أَهْلاً وَسَهْلاً! هَيَّا نَتَعَلَّمُ حَرْفَ الدَّال!", "ar-SA", 0.85, guard);
+    }
+
+    /* ==========================================================
+       5. TAB SWITCHING
+       ========================================================== */
+    function switchTab(tabName) {
+      if (activeTab === tabName) return;
+      cancelAllAudioAndLocks();
+      activeTab = tabName;
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+      });
+
+      if (tabName === "learn") {
+        renderSlide();
+      } else if (tabName === "listen") {
+        startListenQuiz();
+      } else if (tabName === "speak") {
+        startSpeakQuiz();
+      }
+    }
+
+    /* ==========================================================
+       6. TAB 1: SLIDES / LEARN
+       ========================================================== */
+    function initSlideDots() {
+      const dotsEl = document.getElementById("slide-dots");
+      dotsEl.innerHTML = "";
+      VOCABULARY.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "dot-btn";
+        btn.textContent = idx + 1;
+        btn.title = `${idx + 1}. ${item.translit} (${item.en})`;
+        btn.onclick = () => goToSlide(idx);
+        dotsEl.appendChild(btn);
+      });
+    }
+
+    function renderSlide() {
+      const item = VOCABULARY[currentSlideIndex];
+      document.getElementById("slide-counter").textContent = `Word ${currentSlideIndex + 1} of ${VOCABULARY.length}`;
+      renderMediaFrame("slide-img-frame", item);
+      document.getElementById("slide-ar").innerHTML = highlightDalHTML(item.ar);
+      document.getElementById("slide-translit").textContent = item.translit;
+      document.getElementById("slide-en").textContent = item.en;
+      document.getElementById("slide-ur").textContent = item.ur;
+
+      const dots = document.querySelectorAll("#slide-dots .dot-btn");
+      dots.forEach((d, idx) => d.classList.toggle("active", idx === currentSlideIndex));
+
+      document.getElementById("btn-prev-slide").disabled = currentSlideIndex === 0;
+      document.getElementById("btn-next-slide").disabled = currentSlideIndex === VOCABULARY.length - 1;
+    }
+
+    function goToSlide(idx) {
+      cancelAllAudioAndLocks();
+      currentSlideIndex = Math.max(0, Math.min(VOCABULARY.length - 1, idx));
+      renderSlide();
+      speakCurrentSlide();
+    }
+
+    function changeSlide(delta) {
+      const next = currentSlideIndex + delta;
+      if (next < 0 || next >= VOCABULARY.length) return;
+      goToSlide(next);
+    }
+
+    function speakCurrentSlide() {
+      cancelAllAudioAndLocks();
+      const guard = speechSessionId;
+      const item = VOCABULARY[currentSlideIndex];
+      speakText(item.ar, "ar-SA", 0.8, guard);
+    }
+
+    /* ==========================================================
+       7. TAB 2: TRILINGUAL DICTIONARY
+       ========================================================== */
+    function buildDictionary() {
+      const tbody = document.getElementById("dict-tbody");
+      tbody.innerHTML = "";
+      VOCABULARY.forEach((item, idx) => {
+        const tr = document.createElement("tr");
+        tr.id = `dict-row-${idx}`;
+        tr.innerHTML = `
+          <td>
+            <button class="btn btn-dict-audio" id="dict-btn-${idx}" type="button" onclick="playDictRow(${idx})" aria-label="Play ${item.en} in Arabic, English, and Urdu">🔊</button>
+          </td>
+          <td class="col-arabic">
+            <div class="dict-ar-word arabic-text">${highlightDalHTML(item.ar)}</div>
+            <span class="dict-translit">${item.translit}</span>
+          </td>
+          <td>
+            <div class="dict-en-word"><span>${item.emoji}</span> <span>${item.en}</span></div>
+          </td>
+          <td class="col-urdu">
+            <div class="dict-ur-word urdu-text" dir="rtl">${item.ur}</div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function resetDictPlayingUI() {
+      activeDictPlayingIndex = null;
+      document.querySelectorAll(".dict-table tr.speaking-row").forEach(r => r.classList.remove("speaking-row"));
+      document.querySelectorAll(".btn-dict-audio.playing").forEach(b => {
+        b.classList.remove("playing");
+        b.textContent = "🔊";
+      });
+    }
+
+    async function playDictRow(idx) {
+      const wasSame = activeDictPlayingIndex === idx;
+      cancelAllAudioAndLocks();
+      if (wasSame) return;
+
+      const guard = speechSessionId;
+      activeDictPlayingIndex = idx;
+
+      const row = document.getElementById(`dict-row-${idx}`);
+      const btn = document.getElementById(`dict-btn-${idx}`);
+      if (row) row.classList.add("speaking-row");
+      if (btn) {
+        btn.classList.add("playing");
+        btn.textContent = "⏹️";
+      }
+
+      const item = VOCABULARY[idx];
+
+      // Sequentially speak: Arabic (ar-SA) -> English (en-US) -> Urdu (ur-PK)
+      await speakText(item.ar, "ar-SA", 0.8, guard);
+      if (guard !== speechSessionId) return;
+
+      await new Promise(r => registerTimer(setTimeout(r, 220)));
+      if (guard !== speechSessionId) return;
+
+      await speakText(item.en, "en-US", 0.9, guard);
+      if (guard !== speechSessionId) return;
+
+      await new Promise(r => registerTimer(setTimeout(r, 220)));
+      if (guard !== speechSessionId) return;
+
+      // Replace slash in Urdu strings like "ریچھ / بھالو" with pause for natural TTS
+      const urduSpoken = item.ur.replace(/\s*\/\s*/g, "، ");
+      await speakText(urduSpoken, "ur-PK", 0.88, guard);
+
+      if (guard === speechSessionId) {
+        resetDictPlayingUI();
+      }
+    }
+
+    /* ==========================================================
+       8. TAB 3: EXERCISE 1 - HEAR & CHOOSE IMAGE
+       ========================================================== */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startListenQuiz() {
+      cancelAllAudioAndLocks();
+      listenOrder = shuffleArray(VOCABULARY.map((_, idx) => idx));
+      listenIndex = 0;
+      listenStars = 0;
+      listenLocked = false;
+
+      document.getElementById("listen-active-area").style.display = "block";
+      document.getElementById("listen-complete-area").style.display = "none";
+
+      loadListenQuestion();
+    }
+
+    function loadListenQuestion() {
+      if (listenIndex >= listenOrder.length) {
+        finishListenQuiz();
+        return;
+      }
+
+      listenLocked = false;
+      const targetIdx = listenOrder[listenIndex];
+      const targetItem = VOCABULARY[targetIdx];
+
+      // Pick 2 random distractors
+      const others = VOCABULARY.map((_, i) => i).filter(i => i !== targetIdx);
+      const distractors = shuffleArray(others).slice(0, 2);
+      listenChoices = shuffleArray([targetIdx, ...distractors]);
+
+      // Update progress UI
+      document.getElementById("listen-progress-text").textContent = `Question ${listenIndex + 1} of ${VOCABULARY.length}`;
+      document.getElementById("listen-score-text").textContent = `⭐ ${listenStars}`;
+      document.getElementById("listen-progress-bar").style.width = `${((listenIndex + 1) / VOCABULARY.length) * 100}%`;
+
+      const fb = document.getElementById("listen-feedback");
+      fb.className = "feedback-banner";
+      fb.textContent = "👂 Listen carefully and tap the matching picture!";
+
+      // Render 3 cards safely by targeting each frame ID
+      for (let slot = 0; slot < 3; slot++) {
+        const card = document.getElementById(`listen-card-${slot}`);
+        card.className = "quiz-choice-card";
+        renderMediaFrame(`listen-img-frame-${slot}`, VOCABULARY[listenChoices[slot]]);
+      }
+
+      // Speak the target Arabic word automatically
+      const guard = speechSessionId;
+      registerTimer(setTimeout(() => {
+        if (activeTab === "listen" && guard === speechSessionId) {
+          speakText(targetItem.ar, "ar-SA", 0.8, guard);
+        }
+      }, 250));
+    }
+
+    function replayListenTarget() {
+      if (listenIndex >= listenOrder.length) return;
+      cancelAllAudioAndLocks();
+      const guard = speechSessionId;
+      const targetItem = VOCABULARY[listenOrder[listenIndex]];
+      speakText(targetItem.ar, "ar-SA", 0.8, guard);
+    }
+
+    function handleListenChoice(slot) {
+      if (listenLocked || listenIndex >= listenOrder.length) return;
+
+      const chosenIdx = listenChoices[slot];
+      const targetIdx = listenOrder[listenIndex];
+      const card = document.getElementById(`listen-card-${slot}`);
+      const fb = document.getElementById("listen-feedback");
+
+      if (chosenIdx === targetIdx) {
+        listenLocked = true;
+        listenStars++;
+        document.getElementById("listen-score-text").textContent = `⭐ ${listenStars}`;
+
+        card.classList.remove("wrong-wiggle");
+        card.classList.add("correct-pop", "locked");
+        for (let i = 0; i < 3; i++) {
+          document.getElementById(`listen-card-${i}`).classList.add("locked");
+        }
+
+        fb.className = "feedback-banner success";
+        fb.innerHTML = `<span class="arabic-text" style="font-size:1.55rem;">مُمْتَاز!</span> &nbsp;🌟 (${VOCABULARY[targetIdx].en})`;
+
+        playTone("success");
+        cancelAllAudioAndLocks();
+        const guard = speechSessionId;
+        speakText("مُمْتَاز!", "ar-SA", 0.9, guard);
+
+        registerTimer(setTimeout(() => {
+          if (activeTab === "listen" && guard === speechSessionId) {
+            listenIndex++;
+            loadListenQuestion();
+          }
+        }, 1450));
+      } else {
+        // Wrong tap: gentle wiggle, Arabic prompt, and replay target word
+        card.classList.remove("wrong-wiggle");
+        void card.offsetWidth; // trigger CSS reflow for repeated wiggle
+        card.classList.add("wrong-wiggle");
+
+        fb.className = "feedback-banner retry";
+        fb.innerHTML = `<span class="arabic-text" style="font-size:1.45rem;">حَاوِلْ مَرَّةً أُخْرَى</span>`;
+
+        playTone("retry");
+        cancelAllAudioAndLocks();
+        const guard = speechSessionId;
+        const targetItem = VOCABULARY[targetIdx];
+
+        (async () => {
+          await speakText("حَاوِلْ مَرَّةً أُخْرَى", "ar-SA", 0.88, guard);
+          if (guard !== speechSessionId || activeTab !== "listen") return;
+          await new Promise(r => registerTimer(setTimeout(r, 250)));
+          if (guard !== speechSessionId || activeTab !== "listen") return;
+          await speakText(targetItem.ar, "ar-SA", 0.8, guard);
+        })();
+      }
+    }
+
+    function finishListenQuiz() {
+      cancelAllAudioAndLocks();
+      document.getElementById("listen-active-area").style.display = "none";
+      document.getElementById("listen-complete-area").style.display = "block";
+      playTone("success");
+      launchConfetti(3800);
+      const guard = speechSessionId;
+      speakText("مُمْتَاز! أَحْسَنْتَ!", "ar-SA", 0.88, guard);
+    }
+
+    /* ==========================================================
+       9. TAB 4: EXERCISE 2 - SPEAK THE WORD
+       ========================================================== */
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    function normalizeArabic(str) {
+      if (!str) return "";
+      return str
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, "") // strip all Arabic diacritics/Tashkeel & Tatweel
+        .replace(/[أإآٱ]/g, "ا")                    // normalize Alef variants
+        .replace(/ة/g, "ه")                          // normalize Taa Marbuta
+        .replace(/ى/g, "ي")                          // normalize Alef Maqsura
+        .replace(/[^\u0621-\u064A\s]/g, " ")         // keep Arabic letters & spaces
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function levenshtein(a, b) {
+      const m = a.length;
+      const n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+
+    // Forgiving toddler speech variants for Dal words (normalized without diacritics)
+    const TODDLER_VARIANTS = {
+      "دب": ["دبدوب", "دبه"],
+      "ديك": ["ديوك", "ديكه"],
+      "دجاجه": ["دجاج", "جاج", "جاجه", "فرخه"],
+      "دلفين": ["دولفين", "دلافين"],
+      "ديناصور": ["ديناصورات", "دينو"],
+      "دعسوقه": ["دعسوق", "خنفسه"],
+      "دوده": ["دود", "دودي"],
+      "دراق": ["دراقن", "خوخ"],
+      "دراجه": ["بسكليت", "دراجات", "عجله"],
+      "دلو": ["جردل", "سطل"],
+      "دميه": ["دمي", "عروسه", "لعبه"],
+      "دف": ["طبله", "طبل"],
+      "دفتر": ["دفاتر", "كتاب", "كراسه"],
+      "دار": ["بيت", "منزل"],
+      "دش": ["حمام", "شاور"],
+      "درج": ["سلم", "درجات"],
+      "دكان": ["محل", "متجر", "سوبرماركت"],
+      "دواء": ["دوا", "علاج"],
+      "دائره": ["دوائر", "دوره"],
+      "دعاء": ["دعا", "ادعيه"]
+    };
+
+    function isToddlerSpeechMatch(spokenTranscript, targetArabic) {
+      const normTarget = normalizeArabic(targetArabic);
+      const normSpoken = normalizeArabic(spokenTranscript);
+      if (!normSpoken || !normTarget) return false;
+
+      // Exact or full phrase inclusion
+      if (normSpoken === normTarget) return true;
+      if (normSpoken.includes(normTarget)) return true;
+
+      // Check toddler-friendly variant aliases
+      const variants = TODDLER_VARIANTS[normTarget] || [];
+      for (const v of variants) {
+        if (normSpoken.includes(v)) return true;
+      }
+
+      // Word-by-word & partial syllable / Levenshtein similarity checks
+      const spokenWords = normSpoken.split(" ").filter(Boolean);
+      for (const word of spokenWords) {
+        if (word === normTarget) return true;
+
+        // Partial syllable match
+        if (word.length >= 2 && normTarget.includes(word)) {
+          if (normTarget.length <= 3 || word.length >= 3) return true;
+        }
+
+        // Prefix syllable match for toddlers (e.g., first 2-3 letters of longer words)
+        if (normTarget.length >= 4 && word.length >= 3 && normTarget.startsWith(word.slice(0, 3))) {
+          return true;
+        }
+
+        // Fuzzy similarity >= 0.55
+        const maxLen = Math.max(word.length, normTarget.length);
+        const dist = levenshtein(word, normTarget);
+        const similarity = (maxLen - dist) / maxLen;
+        if (similarity >= 0.55) return true;
+      }
+
+      return false;
+    }
+
+    function startSpeakQuiz() {
+      cancelAllAudioAndLocks();
+      speakIndex = 0;
+      speakStars = 0;
+      speakLocked = false;
+
+      document.getElementById("speak-active-area").style.display = "block";
+      document.getElementById("speak-complete-area").style.display = "none";
+      document.getElementById("speak-sr-warning").style.display = SpeechRec ? "none" : "block";
+
+      loadSpeakWord();
+    }
+
+    function loadSpeakWord() {
+      if (speakIndex >= VOCABULARY.length) {
+        finishSpeakQuiz();
+        return;
+      }
+
+      speakLocked = false;
+      const item = VOCABULARY[speakIndex];
+
+      document.getElementById("speak-progress-text").textContent = `Word ${speakIndex + 1} of ${VOCABULARY.length}`;
+      document.getElementById("speak-score-text").textContent = `🌟 ${speakStars}`;
+      document.getElementById("speak-progress-bar").style.width = `${((speakIndex + 1) / VOCABULARY.length) * 100}%`;
+
+      renderMediaFrame("speak-img-frame", item);
+      document.getElementById("speak-ar").innerHTML = highlightDalHTML(item.ar);
+      document.getElementById("speak-translit").textContent = item.translit;
+      document.getElementById("speak-en").textContent = item.en;
+      document.getElementById("speak-ur").textContent = item.ur;
+
+      const fb = document.getElementById("speak-feedback");
+      fb.className = "feedback-banner";
+      fb.textContent = "🎤 Tap the green microphone and say the word!";
+      document.getElementById("speak-transcript").textContent = "";
+
+      const micBtn = document.getElementById("btn-mic");
+      micBtn.disabled = !SpeechRec;
+      micBtn.classList.remove("listening");
+      micBtn.innerHTML = "🎤 Tap & Speak";
+    }
+
+    function speakSpeakTarget() {
+      if (speakIndex >= VOCABULARY.length) return;
+      cancelAllAudioAndLocks();
+      const guard = speechSessionId;
+      speakText(VOCABULARY[speakIndex].ar, "ar-SA", 0.8, guard);
+    }
+
+    function stopSpeechRecognition() {
+      isListening = false;
+      const micBtn = document.getElementById("btn-mic");
+      if (micBtn) {
+        micBtn.classList.remove("listening");
+        micBtn.innerHTML = "🎤 Tap & Speak";
+      }
+      if (recognition) {
+        try {
+          recognition.onresult = null;
+          recognition.onerror = null;
+          recognition.onend = null;
+          recognition.abort();
+        } catch (e) {}
+        recognition = null;
+      }
+    }
+
+    function toggleSpeechRecognition() {
+      if (!SpeechRec || speakLocked) return;
+
+      if (isListening) {
+        stopSpeechRecognition();
+        return;
+      }
+
+      // Stop any ongoing TTS before listening
+      cancelAllAudioAndLocks();
+      const guard = speechSessionId;
+      const item = VOCABULARY[speakIndex];
+
+      try {
+        recognition = new SpeechRec();
+        recognition.lang = "ar-SA";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 5;
+        recognition.continuous = false;
+
+        isListening = true;
+        const micBtn = document.getElementById("btn-mic");
+        micBtn.classList.add("listening");
+        micBtn.innerHTML = "🎙️ Listening...";
+
+        const fb = document.getElementById("speak-feedback");
+        fb.className = "feedback-banner";
+        fb.textContent = `👂 Listening... Say "${item.translit}"!`;
+        document.getElementById("speak-transcript").textContent = "";
+
+        recognition.onresult = event => {
+          if (guard !== speechSessionId || speakLocked) return;
+
+          const alternatives = [];
+          const resultList = event.results[0];
+          for (let i = 0; i < resultList.length; i++) {
+            alternatives.push(resultList[i].transcript);
+          }
+
+          const bestHeard = alternatives[0] || "";
+          document.getElementById("speak-transcript").textContent = bestHeard ? `Heard: "${bestHeard}"` : "";
+
+          const matched = alternatives.some(alt => isToddlerSpeechMatch(alt, item.ar));
+          stopSpeechRecognition();
+
+          if (matched) {
+            handleSpeakSuccess();
+          } else {
+            fb.className = "feedback-banner retry";
+            fb.textContent = `Good try! Tap 🔊 Listen First or try "${item.translit}" again!`;
+            playTone("retry");
+          }
+        };
+
+        recognition.onerror = event => {
+          if (guard !== speechSessionId) return;
+          stopSpeechRecognition();
+          fb.className = "feedback-banner retry";
+          if (event.error === "not-allowed") {
+            fb.textContent = "🎤 Please allow microphone permission in your browser.";
+          } else {
+            fb.textContent = `Didn't catch that — tap 🎤 and say "${item.translit}"!`;
+          }
+        };
+
+        recognition.onend = () => {
+          if (isListening) {
+            stopSpeechRecognition();
+          }
+        };
+
+        recognition.start();
+      } catch (e) {
+        stopSpeechRecognition();
+      }
+    }
+
+    function handleSpeakSuccess() {
+      speakLocked = true;
+      speakStars++;
+      document.getElementById("speak-score-text").textContent = `🌟 ${speakStars}`;
+
+      const fb = document.getElementById("speak-feedback");
+      fb.className = "feedback-banner success";
+      fb.innerHTML = `<span class="arabic-text" style="font-size:1.55rem;">أَحْسَنْتَ! 🌟</span>`;
+
+      playTone("success");
+      const guard = speechSessionId;
+      speakText("أَحْسَنْتَ!", "ar-SA", 0.9, guard);
+
+      registerTimer(setTimeout(() => {
+        if (activeTab === "speak" && guard === speechSessionId) {
+          speakIndex++;
+          loadSpeakWord();
+        }
+      }, 1500));
+    }
+
+    function skipSpeakWord() {
+      if (speakLocked) return;
+      cancelAllAudioAndLocks();
+      speakIndex++;
+      loadSpeakWord();
+    }
+
+    function finishSpeakQuiz() {
+      cancelAllAudioAndLocks();
+      document.getElementById("speak-active-area").style.display = "none";
+      document.getElementById("speak-complete-area").style.display = "block";
+      playTone("success");
+      launchConfetti(4200);
+      const guard = speechSessionId;
+      speakText("أَحْسَنْتَ! مَبْرُوك!", "ar-SA", 0.88, guard);
+    }
+
+    /* ==========================================================
+       10. PURE JS CANVAS CONFETTI
+       ========================================================== */
+    let confettiAnimId = null;
+    function launchConfetti(durationMs = 3500) {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+
+      const colors = ["#ffcc00", "#4CAF50", "#FF5252", "#29B6F6", "#AB47BC", "#FF9800"];
+      const particles = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.6,
+        w: 8 + Math.random() * 8,
+        h: 10 + Math.random() * 10,
+        vx: (Math.random() - 0.5) * 5,
+        vy: 3 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.2
+      }));
+
+      const endTime = performance.now() + durationMs;
+
+      function frame(now) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        let alive = false;
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.08; // gravity
+          p.vx *= 0.99;
+          p.angle += p.spin;
+
+          if (p.y < canvas.height + 30) alive = true;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+
+        if (now < endTime && alive) {
+          confettiAnimId = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiAnimId = null;
+        }
+      }
+
+      confettiAnimId = requestAnimationFrame(frame);
+    }
+
+    window.addEventListener("resize", () => {
+      const canvas = document.getElementById("confetti-canvas");
+      if (confettiAnimId) {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+    });
+
+    /* ==========================================================
+       11. INITIALIZATION
+       ========================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      initSlideDots();
+      renderSlide();
+      buildDictionary();
+    });
+  </script>
+</body>
+</html>
